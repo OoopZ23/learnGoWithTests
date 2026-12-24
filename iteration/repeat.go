@@ -1,12 +1,13 @@
 package iteration
 
-const repeatCount = 5
+import "strings"
 
-func Repeat(character string) string {
-	var repeated string
+func Repeat(character string, repeatCount int) string {
+	var repeated strings.Builder
+
 	for i := 0; i < repeatCount; i++ {
-		repeated += character
+		repeated.WriteString(character)
 	}
 
-	return repeated
+	return repeated.String()
 }
