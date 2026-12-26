@@ -8,7 +8,8 @@ import (
 )
 
 func TestPerimeter(t *testing.T) {
-	got := Perimeter(10.556, 10.0)
+	rectangle := Rectangle(10.556, 10.0)
+	got := Perimeter(rectangle)
 	want := 41.112
 
 	// Allow a relative fraction difference of 1e-9 and absolute margin of 0
@@ -20,7 +21,8 @@ func TestPerimeter(t *testing.T) {
 }
 
 func TestArea(t *testing.T) {
-	got := Area(12.312, 10.0)
+	rectangle := Rectangle(12.312, 10.0)
+	got := Area(rectangle)
 	want := 123.12
 
 	opt := cmpopts.EquateApprox(1e-9, 0)
