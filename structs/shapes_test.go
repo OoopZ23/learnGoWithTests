@@ -9,7 +9,7 @@ import (
 
 func TestAreaAndPerimeter(t *testing.T) {
 
-	areaTests := []struct {
+	areaPerimiterTests := []struct {
 		name         string
 		shape        Shape
 		hasArea      float64
@@ -20,7 +20,7 @@ func TestAreaAndPerimeter(t *testing.T) {
 		{name: "Triangle", shape: Triangle{Base: 15, Height: 11.2, SideA: 14, SideC: 13}, hasArea: 84.0, hasPerimeter: 42},
 	}
 
-	for _, tt := range areaTests {
+	for _, tt := range areaPerimiterTests {
 		// using tt.name from the case to use it as the `t.Run` test name
 		t.Run(tt.name, func(t *testing.T) {
 			got := tt.shape.Area()
