@@ -2,4 +2,4 @@ module example.com/hello
 
 go 1.27.5
 
-require github.com/google/go-cmp v0.7.0 // indirect
+require github.com/google/go-cmp v0.7.0
