@@ -26,7 +26,7 @@ func TestAreaAndPerimeter(t *testing.T) {
 			got := tt.shape.Area()
 			opt := cmpopts.EquateApprox(1e-9, 0)
 			if !cmp.Equal(got, tt.hasArea, opt) {
-				t.Errorf("%#v got %g want %g", tt.shape, got, tt.hasArea)
+				t.Errorf("%#v got %g want %g area", tt.shape, got, tt.hasArea)
 			}
 		})
 
@@ -34,7 +34,7 @@ func TestAreaAndPerimeter(t *testing.T) {
 			got := tt.shape.Perimeter()
 			opt := cmpopts.EquateApprox(1e-9, 0)
 			if !cmp.Equal(got, tt.hasPerimeter, opt) {
-				t.Errorf("%#v got %g want %g", tt.shape, got, tt.hasPerimeter)
+				t.Errorf("%#v got %g want %g perimeter", tt.shape, got, tt.hasPerimeter)
 			}
 		})
 	}
