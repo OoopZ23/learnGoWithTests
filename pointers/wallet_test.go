@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"testing"
 )
 
@@ -24,7 +25,7 @@ func TestWallet(t *testing.T) {
 	})
 	t.Run("withdraw with funds", func(t *testing.T) {
 		wallet := Wallet{balance: Bitcoin(20)}
-		err := wallet.Withdraw(Bitcoin(10))
+		err := ProcessWithdrawal(&wallet, "acc-123", Bitcoin(10)) // wallet.Withdraw(Bitcoin(10))
 
 		assertNoError(t, err)
 		assertBalance(t, wallet, Bitcoin(10))
@@ -33,7 +34,7 @@ func TestWallet(t *testing.T) {
 	t.Run("withdraw insufficient funds", func(t *testing.T) {
 		startingBalance := Bitcoin(20)
 		wallet := Wallet{startingBalance}
-		err := wallet.Withdraw(Bitcoin(100))
+		err := ProcessWithdrawal(&wallet, "acc-123", Bitcoin(100))
 
 		assertError(t, err, ErrInsufficientFunds)
 		assertBalance(t, wallet, startingBalance)
@@ -46,7 +47,7 @@ func assertError(t testing.TB, got error, want error) {
 	if got == nil {
 		t.Fatal("didn't get an error but wanted one")
 	}
-	if got != want {
+	if !errors.Is(got, want) {
 		t.Errorf("got %q, want %q", got, want)
 	}
 }
